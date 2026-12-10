@@ -10,7 +10,7 @@ class UserProfile(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     display_name = models.CharField(max_length=80, blank=True)
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="citizen")
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="citizen", db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -85,10 +85,10 @@ class SystemAuditLog(models.Model):
         blank=True,
         related_name="admin_actions"
     )
-    action_type = models.CharField(max_length=30, choices=ACTION_CHOICES)
+    action_type = models.CharField(max_length=30, choices=ACTION_CHOICES, db_index=True)
     target_id = models.CharField(max_length=100, blank=True)
     details = models.TextField(max_length=1000)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ["-created_at"]

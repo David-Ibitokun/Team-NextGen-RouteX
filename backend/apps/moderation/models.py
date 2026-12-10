@@ -27,6 +27,9 @@ class ModerationAction(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["-created_at"]),
+        ]
 
     def __str__(self):
         return f"Action {self.action} on report #{self.report_id} at {self.created_at}"

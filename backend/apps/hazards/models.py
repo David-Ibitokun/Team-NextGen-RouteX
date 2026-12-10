@@ -86,6 +86,9 @@ class HazardReport(models.Model):
             models.Index(fields=["status", "category"]),
             models.Index(fields=["latitude", "longitude"]),
             models.Index(fields=["created_at"]),
+            models.Index(fields=["is_demo"]),
+            models.Index(fields=["flags_count", "-created_at"]),
+            models.Index(fields=["reporter", "-created_at"]),
         ]
 
     def __str__(self):
